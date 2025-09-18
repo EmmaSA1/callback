@@ -5,10 +5,10 @@
   <title>Tablas con Callback</title>
 </head>
 <body>
-  <h2>Generar tabla de multiplicar hasta N x N (máximo 25)</h2>
+  <h2>Generar tabla de multiplicar hasta 25</h2>
 
   <!-- Input para ingresar el valor -->
-  <input type="number" id="valor" placeholder="Ingresa un número">
+  <input type="number" id="valor" placeholder="Ingresa un número (1-25)">
   <button onclick="generarTablas()">Generar</button>
 
   <!-- Aquí mostramos resultados -->
@@ -23,18 +23,23 @@
         resultado += `${valor} x ${i} = ${valor * i}<br>`;
       }
 
-      // Cuando termina, mandamos al callback
+      // Mandamos al callback
       callback(resultado);
     }
 
     // Función que se ejecuta cuando damos clic en el botón
     function generarTablas() {
-      const valor = parseInt(document.getElementById("valor").value);
+      const valor = Number(document.getElementById("valor").value);
       const contenedor = document.getElementById("resultado");
 
       // Validaciones
       if (isNaN(valor) || valor <= 0) {
-        contenedor.innerHTML = "Por favor ingresa un número válido mayor que 0.";
+        contenedor.innerHTML = "Ingresa un número válido mayor que 0.";
+        return;
+      }
+
+      if (!Number.isInteger(valor)) {
+        contenedor.innerHTML = "No se permiten decimales. Ingresa un número entero.";
         return;
       }
 
@@ -43,7 +48,7 @@
         return;
       }
 
-      // Usamos callback
+      // Llamamos a la función con callback
       generarTabla(valor, function(res) {
         contenedor.innerHTML = `<h3>Tabla del ${valor}</h3>` + res;
       });
